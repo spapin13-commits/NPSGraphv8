@@ -8,7 +8,8 @@
     "version": "1.5.0",
     "url": null,
     "additionalData": {
-      "overrideSoName": "libnpschart.so"
+      "overrideSoName": "libnpschart.so",
+      "cmake": true
     }
   },
   "dependencies": [
@@ -41,8 +42,8 @@
   "workspace": {
     "scripts": {
       "build": [
-        "cmake -G \"Ninja\" -DCMAKE_BUILD_TYPE=\"RelWithDebInfo\" -B build",
-        "cmake --build ./build"
+        "cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -B build",
+        "cmake --build ./build -j 4"
       ],
       "qmod": [
         "qpm qmod zip"
