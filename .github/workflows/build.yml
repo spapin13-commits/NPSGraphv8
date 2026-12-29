@@ -1,0 +1,35 @@
+name: Build Quest Mod (.qmod)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup QPM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.5.12 --repo QuestPackageManager/QPM.CLI --pattern "qpm-linux-x64.zip" -D /tmp
+          unzip -o /tmp/qpm-linux-x64.zip -d /tmp/qpm_bin
+          QPM_EXE=$(find /tmp/qpm_bin -type f -name "qpm*" | head -n 1)
+          sudo mv "$QPM_EXE" /usr/local/bin/qpm
+          sudo chmod +x /usr/local/bin/qpm
+          qpm --version
+          qpm download cmake
+          qpm download ninja
+          qpm ndk download 26
+      - name: Restore & Build QMOD
+        run: |
+          qpm restore
+          qpm s build
+          qpm s qmod
+      - name: Upload QMOD Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NPSChart-qmod
+          path: "*.qmod"
