@@ -10,16 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Build Tools & NDK
+      - name: Setup NDK & Build Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build unzip wget
-          HOST="https://google.com"
-          PATH_ZIP="android/repository/android-ndk-r26d-linux.zip"
-          wget -q "https://${HOST}/${PATH_ZIP}" -O /tmp/ndk.zip
-          unzip -q /tmp/ndk.zip -d /tmp/ndk
-          echo "ANDROID_NDK_HOME=/tmp/ndk/android-ndk-r26d" >> $GITHUB_ENV
-          echo "/tmp/ndk/android-ndk-r26d" > ndkpath.txt
+          sudo apt-get install -y cmake ninja-build unzip
+          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/* | sort -V | tail -n 1)
+          echo "Using pre-installed NDK: $NDK_DIR"
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "$NDK_DIR" > ndkpath.txt
       - name: Setup QPM
         env:
           GH_TOKEN: ${{ github.token }}
