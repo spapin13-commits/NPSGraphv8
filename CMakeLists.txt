@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
 
-# Point CMake directly to the Android NDK toolchain for Quest (arm64-v8a)
 if(DEFINED ENV{ANDROID_NDK_HOME})
     set(CMAKE_TOOLCHAIN_FILE "$ENV{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" CACHE PATH "" FORCE)
 endif()
@@ -12,9 +11,7 @@ project(npschart VERSION 1.5.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Define target name and helper macro required by QPM's generated extern.cmake
 set(COMPILE_ID "npschart")
 set(SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -33,16 +30,15 @@ target_include_directories(${COMPILE_ID} PRIVATE "${INCLUDE_DIR}")
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/shared")
 target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes")
 target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/fmt/fmt/include")
-target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/il2cpp/libil2cpp")
-target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/il2cpp/external/baselib/Include")
-target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/il2cpp/external/baselib/Platforms/Android/Include")
+target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/il2cpp")
+target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/external/baselib/Include")
+target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/libil2cpp/external/baselib/Platforms/Android/Include")
 
 target_compile_definitions(${COMPILE_ID} PRIVATE VERSION="1.5.0" MOD_ID="npschart" FMT_HEADER_ONLY)
 target_compile_options(${COMPILE_ID} PRIVATE -frtti -fexceptions -O3 -Wno-invalid-offsetof)
 
-target_link_libraries(${COMPILE_ID} PRIVATE log)
-
-# Load all QPM-restored Beat Saber / BSML / Cordl headers and .so libraries
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/extern.cmake")
     include("${CMAKE_CURRENT_SOURCE_DIR}/extern.cmake")
 endif()
+
+target_link_libraries(${COMPILE_ID} PRIVATE log)
