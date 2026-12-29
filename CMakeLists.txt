@@ -32,6 +32,7 @@ add_library(${COMPILE_ID} SHARED ${CPP_FILES} ${C_FILES})
 target_include_directories(${COMPILE_ID} PRIVATE "${INCLUDE_DIR}")
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/shared")
 target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes")
+target_include_directories(${COMPILE_ID} SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/includes/fmt/fmt/include")
 
 target_compile_definitions(${COMPILE_ID} PRIVATE VERSION="1.5.0" MOD_ID="npschart" FMT_HEADER_ONLY)
 target_compile_options(${COMPILE_ID} PRIVATE -frtti -fexceptions -O3 -Wno-invalid-offsetof)
