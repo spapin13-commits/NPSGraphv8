@@ -1,0 +1,24 @@
+{
+  "_QPVersion": "0.1.1",
+  "name": "NPSChart",
+  "id": "npschart",
+  "author": "spapin13",
+  "version": "1.5.0",
+  "packageId": "com.beatgames.beatsaber",
+  "packageVersion": "1.40.8_7379",
+  "description": "3D floating NPS chart with compact squished width option, Whole Song vs Zoomed Window toggle, live menu preview, top-left icon lock, HUD snap presets, and tiny NPS scale.",
+  "dependencies": [
+    {
+      "id": "bsml",
+      "version": "^0.4.0"
+    },
+    {
+      "id": "custom-types",
+      "version": "^0.17.0"
+    }
+  ],
+  "modFiles": [
+    "libnpschart.so"
+  ],
+  "libraryFiles": []
+}

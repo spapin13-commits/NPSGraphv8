@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "sharedDir": "shared",
+  "dependenciesDir": "extern",
+  "info": {
+    "name": "NPSChart",
+    "id": "npschart",
+    "version": "1.5.0",
+    "url": "https://github.com/spapin13-commits/NPSGraph",
+    "additionalData": {
+      "overrideSoName": "libnpschart.so",
+      "cmake": true
+    }
+  },
+  "workspace": {
+    "scripts": {},
+    "ndk": "^26.0.0",
+    "qmodIncludeDirs": [],
+    "qmodIncludeFiles": [],
+    "qmodOutput": "NPSChart.qmod"
+  },
+  "dependencies": [
+    {
+      "id": "beatsaber-hook",
+      "versionRange": "^5.1.0",
+      "additionalData": {}
+    },
+    {
+      "id": "codegen",
+      "versionRange": "^0.40.0",
+      "additionalData": {}
+    },
+    {
+      "id": "custom-types",
+      "versionRange": "^0.17.0",
+      "additionalData": {}
+    },
+    {
+      "id": "bsml",
+      "versionRange": "^0.4.0",
+      "additionalData": {}
+    },
+    {
+      "id": "config-utils",
+      "versionRange": "^1.4.0",
+      "additionalData": {}
+    }
+  ]
+}
