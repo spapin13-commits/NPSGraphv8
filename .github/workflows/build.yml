@@ -14,7 +14,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build unzip
-          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/* | sort -V | tail -n 1)
+          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/26.* /usr/local/lib/android/sdk/ndk/27.* 2>/dev/null | sort -V | tail -n 1)
           echo "Using pre-installed NDK: $NDK_DIR"
           echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
           echo "$NDK_DIR" > ndkpath.txt
